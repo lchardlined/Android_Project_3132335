@@ -17,8 +17,9 @@ fun NavGraph() {
 
     NavHost(
         navController = navController,
-        startDestination = "main_menu"
+        startDestination = Screen.MainMenu.route
     ) {
+
 
         composable("main_menu") {
 
