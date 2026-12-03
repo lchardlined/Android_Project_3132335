@@ -1,6 +1,8 @@
 package com.example.md_project_3132335_vsevolod_yushchuk.navigation
 
 
+//Vsevolod Yushchuk
+//3132335
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
