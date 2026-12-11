@@ -40,6 +40,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
 import com.example.md_project_3132335_vsevolod_yushchuk.sensor.AccelerometerManager
+import com.example.md_project_3132335_vsevolod_yushchuk.music.MusicManager
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Row
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,6 +65,16 @@ fun GameScreen(
 
     var showTopBar by remember { mutableStateOf(false) }
     var screenHeight by remember { mutableIntStateOf(0) }
+
+    var showSettings by remember { mutableStateOf(false) }
+
+    var musicEnabled by remember {
+        mutableStateOf(MusicManager.enabled)
+    }
+
+    var soundEffectsEnabled by remember {
+        mutableStateOf(MusicManager.soundEffectsEnabled)
+    }
 
     LaunchedEffect(showTopBar) {
         if (showTopBar) {
@@ -122,9 +145,11 @@ fun GameScreen(
                     visible = showTopBar
                 ) {
                     CenterAlignedTopAppBar(
+
                         title = {
                             Text("Visual Novel")
                         },
+
                         navigationIcon = {
                             IconButton(
                                 onClick = {
@@ -134,6 +159,19 @@ fun GameScreen(
                                 Icon(
                                     imageVector = Icons.Default.ArrowBack,
                                     contentDescription = "Back"
+                                )
+                            }
+                        },
+                        actions = {
+
+                            IconButton(
+                                onClick = {
+                                    showSettings = true
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = "Settings"
                                 )
                             }
                         }
@@ -156,7 +194,6 @@ fun GameScreen(
                         if (offset.y <= screenHeight * 0.2f) {
                             showTopBar = true
                         }
-
                     }
                 }
 
@@ -219,12 +256,12 @@ fun GameScreen(
                         defaultElevation = 8.dp
                     )
 
+
+
                 ) {
 
                     Column(
-
                         modifier = Modifier.padding(20.dp)
-
                     ) {
 
                         Text(
@@ -259,10 +296,128 @@ fun GameScreen(
 
                 }
 
+
             }
+            //SETTINGS POPUP
 
+            if (showSettings) {
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.55f))
+                        .clickable(
+                            indication = null,
+                            interactionSource = remember { MutableInteractionSource() }
+                        ) {
+                            showSettings = false
+                        }
+                ) {
+
+                    Card(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .fillMaxWidth(0.85f)
+                            .clickable(
+                                indication = null,
+                                interactionSource = remember { MutableInteractionSource() }
+                            ) {},
+                        shape = RoundedCornerShape(20.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surface
+                        ),
+                        border = BorderStroke(
+                            2.dp,
+                            MaterialTheme.colorScheme.primary
+                        )
+                    ) {
+
+                        Column(
+                            modifier = Modifier.padding(24.dp)
+                        ) {
+
+                            Text(
+                                text = "Settings",
+                                style = MaterialTheme.typography.headlineSmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+
+                            Spacer(modifier = Modifier.height(20.dp))
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+
+                                Text(
+                                    text = "Background Music",
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+
+                                Switch(
+                                    checked = musicEnabled,
+                                    onCheckedChange = { enabled ->
+                                        musicEnabled = enabled
+                                        MusicManager.enabled = enabled
+
+                                        if (enabled) {
+                                            MusicManager.start(context)
+                                        } else {
+                                            MusicManager.stop()
+                                        }
+                                    }
+                                )
+                            }
+
+                            Spacer(modifier = Modifier.height(20.dp))
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+
+                                Text(
+                                    text = "Sound Effects",
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+
+                                Switch(
+                                    checked = soundEffectsEnabled,
+                                    onCheckedChange = { enabled ->
+                                        soundEffectsEnabled = enabled
+                                        MusicManager.soundEffectsEnabled = enabled
+                                    }
+                                )
+                            }
+
+                            Spacer(modifier = Modifier.height(24.dp))
+
+                            Button(
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = {
+                                    navController.popBackStack()
+                                }
+                            ) {
+                                Text("Leave Game")
+                            }
+
+                            Spacer(modifier = Modifier.height(12.dp))
+
+                            Button(
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = {
+                                    showSettings = false
+                                }
+                            ) {
+                                Text("Close")
+                            }
+                        }
+                    }
+                }
+            }
         }
-
     }
-
 }
+
