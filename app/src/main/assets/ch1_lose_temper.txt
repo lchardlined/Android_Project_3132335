@@ -1,0 +1,102 @@
+#background background_1
+#sprite sprite_2
+
+...
+
+#sprite sprite_1
+
+Iris: I've already told you everything!
+
+Iris: Stop treating me like I'm hiding something!
+
+#sprite sprite_2
+
+Waynes: Lower your voice.
+
+#sprite sprite_1
+
+Iris: Then stop asking the same questions!
+
+:...
+
+:A sharp pain shoots through your head.
+
+:You grab the edge of the table.
+
+:Your breathing becomes uneven.
+
+#background background_2
+
+:The room begins to blur.
+
+
+:...
+
+:A brightly lit convenience store.
+
+:The sound of a receipt printing.
+
+:A plastic shopping bag in your hand.
+
+:The cold evening air.
+
+:Walking alone.
+
+:A narrow alley between two brick buildings.
+
+:Darkness.
+
+:Nothing.
+
+:The images disappear as quickly as they came.
+
+:You blink several times.
+
+#wait_shake
+
+#background background_1
+
+:Your headache slowly fades.
+
+#sprite sprite_2
+
+Waynes: What was that?
+
+#sprite sprite_1
+
+Iris: I... I remembered something.
+
+Iris: A shop...
+
+Iris: Then an alley...
+
+Iris: That's all.
+
+#sprite sprite_2
+
+Waynes: ...
+
+Waynes: After everything we've just been through?
+
+Waynes: This is too much.
+
+Waynes: I can't tell whether you're playing games with me or actually losing your memory.
+
+:He closes the file with a loud snap.
+
+Waynes: This conversation is over.
+
+:He walks toward the door without looking back.
+
+:The heavy door slams shut.
+
+:...
+
+:You're alone again.
+
+:The headache has faded...
+
+:But the alley remains burned into your mind.
+
+:End of Chapter 1.
+

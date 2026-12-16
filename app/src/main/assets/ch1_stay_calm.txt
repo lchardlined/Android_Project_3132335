@@ -1,0 +1,108 @@
+#background background_1
+#sprite sprite_2
+
+...
+
+#sprite sprite_1
+
+Iris: I'm trying to help.
+
+Iris: If I remembered something, I'd tell you.
+
+Iris: I don't understand why I'm here either.
+
+:...
+
+:A sudden stabbing pain erupts inside your head.
+
+:You gasp.
+
+#background background_2
+
+:Your vision blurs.
+
+:...
+
+:Fluorescent lights.
+
+:A small neighborhood convenience store.
+
+:You place groceries on the counter.
+
+:A cashier smiles politely.
+
+:The bell above the door rings as you leave.
+
+:Cold air.
+
+:Footsteps.
+
+:A narrow alley.
+
+:Darkness.
+
+:Then...
+
+:Nothing.
+
+:The memories vanish.
+
+#wait_shake
+
+#background background_1
+
+:You slowly raise your head.
+
+#sprite sprite_2
+
+Waynes: What happened?
+
+#sprite sprite_1
+
+Iris: I remembered...
+
+Iris: I was at a shop.
+
+Iris: Then I walked into an alley.
+
+Iris: After that... everything goes black.
+
+#sprite sprite_2
+
+:Waynes watches you carefully.
+
+:For the first time since entering the room, his expression softens.
+
+Waynes: That's... at least something.
+
+Waynes: Memory loss after trauma isn't impossible.
+
+Waynes: I'll have someone verify that route.
+
+:He closes the folder.
+
+Waynes: Get some rest.
+
+Waynes: I'll come back later.
+
+:He leaves the interrogation room.
+
+:The heavy metal door locks behind him.
+
+:...
+
+:The silence returns.
+
+:You replay the fragments over and over in your mind.
+
+:A shop.
+
+:An alley.
+
+:Darkness.
+
+:Whatever happened after that...
+
+:Someone doesn't want you to remember.
+
+:End of Chapter 1.

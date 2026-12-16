@@ -1,0 +1,79 @@
+#background background_1
+#sprite sprite_1
+
+Iris: Iris.
+
+#sprite sprite_2
+
+Waynes: Thank you.
+
+Waynes: Do you remember where you were last night?
+
+#sprite sprite_1
+
+:You shake your head.
+
+Iris: I don't remember anything.
+
+#sprite sprite_2
+
+Waynes: Convenient.
+
+:...
+
+Waynes: The victim was a man in his early forties.
+
+Waynes: He was found dead late last night.
+
+Waynes: No identification has been released to the public yet.
+
+Waynes: We are withholding the details of how he died.
+
+Waynes: For now, all you need to understand is that someone wanted him dead.
+
+:...
+
+Waynes: Have you ever met the victim?
+
+#sprite sprite_1
+
+Iris: I don't know who you're talking about.
+
+#sprite sprite_2
+
+Waynes: That's not an answer.
+
+:...
+
+Waynes: Do you remember leaving your apartment?
+
+#sprite sprite_1
+
+Iris: No.
+
+#sprite sprite_2
+
+Waynes: Do you remember speaking to anyone? Neighbors or someone on the phone?
+
+#sprite sprite_1
+
+Iris: No.
+
+#sprite sprite_2
+
+:The detective rubs his forehead.
+
+:He sighs heavily.
+
+Waynes: Every answer you give is "I don't know."
+
+Waynes: Either you're lying...
+
+Waynes: ...or something happened to you.
+
+:He stares at you for several uncomfortable seconds.
+
+#choice
+Lose your temper.|ch1_lose_temper.txt
+Stay calm.|ch1_stay_calm.txt
+#endchoice

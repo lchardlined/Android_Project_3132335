@@ -1,0 +1,96 @@
+#stopmusic
+#background black
+
+:Where am I?
+
+:You try to remember what happened.
+
+:Nothing.
+
+:Your head throbs.
+
+:You touch your head. No blood.
+
+:No injuries.
+
+:Just a dull ache.
+
+:...
+
+:I need to open my eyes.
+
+#wait_shake
+
+#background background_1
+
+:You slowly open your eyes.
+
+#sprite sprite_1
+
+:The ceiling above you is bare concrete, stained with age.
+
+:A cold metal table stands between two chairs.
+
+:The air smells faintly of disinfectant and stale coffee.
+
+:...
+
+:The room is silent.
+
+:Too silent.
+
+:A security camera watches from the corner.
+
+:A locked steel door stands opposite you.
+
+:...
+
+:You take a slow breath.
+
+:Think.
+
+:Last thing you remember...
+
+:Nothing.
+
+:It's as if someone tore the previous day out of your life.
+
+:...
+
+#sprite none
+
+:The door unlocks with a metallic click.
+
+#music interrogation
+
+#sprite sprite_2
+
+Detective: Good. You're awake.
+
+Detective: We just need to ask you a few questions.
+
+Detective: My name is Detective Waynes.
+
+
+
+...
+
+Waynes: A person was murdered last night.
+
+Waynes: We believe you might know something.
+
+Waynes: At the moment, you're not formally charged.
+
+Waynes: But I need answers.
+
+...
+
+Waynes: Let's start simple.
+
+Waynes: What's your name?
+
+#choice
+Tell him your name.|ch1_tell_name.txt
+
+Remain silent.|ch1_no_name.txt
+#endchoice

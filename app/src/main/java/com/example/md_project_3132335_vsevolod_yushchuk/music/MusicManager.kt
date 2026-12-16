@@ -2,7 +2,6 @@ package com.example.md_project_3132335_vsevolod_yushchuk.music
 
 import android.content.Context
 import android.media.MediaPlayer
-import com.example.md_project_3132335_vsevolod_yushchuk.R
 
 object MusicManager {
 
@@ -12,24 +11,49 @@ object MusicManager {
 
     var soundEffectsEnabled = true
 
-    fun start(context: Context) {
 
-        if (!enabled) return
+    fun start(
+        context: Context,
+        musicName: String
+    ) {
 
-        if (player == null) {
-            player = MediaPlayer.create(context, R.raw.main_menu_music)
-            player?.isLooping = true
-        }
+        if (!enabled)
+            return
 
+        stop()
+
+        val resourceId = context.resources.getIdentifier(
+            musicName,
+            "raw",
+            context.packageName
+        )
+
+        if (resourceId == 0)
+            return
+
+        player = MediaPlayer.create(
+            context,
+            resourceId
+        )
+
+        player?.isLooping = true
         player?.start()
     }
 
-    fun stop() {
-        player?.pause()
-    }
 
-    fun release() {
+    fun stop() {
+
+        player?.stop()
         player?.release()
         player = null
+
+    }
+
+
+    fun release() {
+
+        player?.release()
+        player = null
+
     }
 }

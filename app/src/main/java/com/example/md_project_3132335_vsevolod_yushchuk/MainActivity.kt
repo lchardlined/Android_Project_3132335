@@ -32,7 +32,10 @@ class MainActivity : ComponentActivity() {
             systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
-        MusicManager.start(this)
+        MusicManager.start(
+            this,
+            "main_menu_music"
+        )
 
 
 

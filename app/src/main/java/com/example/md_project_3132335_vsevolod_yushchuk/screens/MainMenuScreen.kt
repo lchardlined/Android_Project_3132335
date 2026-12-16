@@ -23,6 +23,7 @@ import com.example.md_project_3132335_vsevolod_yushchuk.music.MusicManager
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun MainMenuScreen(
@@ -37,6 +38,10 @@ fun MainMenuScreen(
     var soundEffectsEnabled by remember {
         mutableStateOf(MusicManager.soundEffectsEnabled)
     }
+
+    val context = LocalContext.current
+
+
 
     Box(
         modifier = Modifier
@@ -234,7 +239,10 @@ fun MainMenuScreen(
                                     MusicManager.enabled = enabled
 
                                     if (enabled) {
-                                        MusicManager.start(navController.context)
+                                        MusicManager.start(
+                                            context,
+                                            "main_menu_music"
+                                        )
                                     } else {
                                         MusicManager.stop()
                                     }
